@@ -6,6 +6,7 @@ namespace MauiAppCv2Overlap.Platforms.iOS
     // lifecycle. MauiUISceneDelegate creates the MAUI window in WillConnect and forwards
     // scene callbacks to the cross-platform lifecycle, so the class stays empty.
     // The registered name must match UISceneDelegateClassName in Info.plist.
+    [Preserve(AllMembers = true)]
     [Register("SceneDelegate")]
     public class SceneDelegate : MauiUISceneDelegate
     {
