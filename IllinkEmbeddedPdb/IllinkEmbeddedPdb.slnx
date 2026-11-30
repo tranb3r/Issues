@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="lib/EmbeddedLib.csproj" />
+  <Project Path="app/App.csproj" />
+</Solution>

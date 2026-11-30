@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <!-- Keep symbols: what apps must do on Android to keep the debug IDs needed for
+         symbolication (the Android SDK forces TrimmerRemoveSymbols=true after _PrepareLinking). -->
+    <TrimmerRemoveSymbols>false</TrimmerRemoveSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\lib\EmbeddedLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Keep the library assembly in the output so it can be inspected -->
+    <TrimmerRootAssembly Include="EmbeddedLib" />
+  </ItemGroup>
+
+</Project>
