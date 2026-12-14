@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView x:Class="MauiAppMctBindablePropertyXamlCodeBehind.Controls.BuggyControl">
+    <Label Text="{Binding Caption}" />
+</ContentView>
