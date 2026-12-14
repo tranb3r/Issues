@@ -45,7 +45,7 @@ public partial class BuggyControl
 Build result:
 
 ```
-Controls/Consumer.xaml(4,61): error CS0117: 'BuggyControl' does not contain a definition for 'CaptionProperty'
+Controls/Consumer.xaml(4,96): error CS0117: 'BuggyControl' does not contain a definition for 'CaptionProperty'
 ```
 
 The generated file contains a stub instead of the implementation:
@@ -135,4 +135,5 @@ The analyzer, in contrast, runs after the generators, sees the merged class (`Bu
 - Adding the base type to the code-behind fixes it (`public partial class BuggyControl : ContentView`), which is what we are using as a workaround. It matches the class declaration emitted by the XAML source generator.
 - This is silent and affects every XAML control in an app that uses `[BindableProperty]` and relies on the XAML root element for its base type, so a fix or at least a diagnostic would be valuable.
 - Related: dotnet/maui#40759 (XAML source generator cannot see members written by another source generator). That issue explains why generated `{PropertyName}Property` fields are invisible to XAML source generation, but not why this generator skips the property altogether.
+
 
